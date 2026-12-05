@@ -1,0 +1,29 @@
+.top-block-outer
+  .top-block-inner
+    .left-part
+      h1.main-title
+        span YUMMY
+        |
+        | PUG
+      p.top-desc Всім привіт, я Ямі і я мопс, який дуже сильно полюбляє солодощі. Сьогодні я розкажу вам, чому саме солодощі і чому вони так важливі в нашому житті. Доречі, моє імʼя з англійської мови перекладається як “Смачний”.
+      a.button.top-block-button(href=navLinks[0].href)= navLinks[0].text
+    .right-part
+      picture
+        source(
+          type='image/avif',
+          srcset='/images/pug1-575.avif 575w, /images/pug1-1150.avif 1150w',
+          sizes='(max-width: 768px) 100vw, 575px'
+        )
+        source(
+          type='image/webp',
+          srcset='/images/pug1-575.webp 575w, /images/pug1-1150.webp 1150w',
+          sizes='(max-width: 768px) 100vw, 575px'
+        )
+        img.pug1-img(
+          src='/src/assets/pug1.png',
+          alt='Мопс Ямі',
+          width='1150',
+          height='1192',
+          fetchpriority='high',
+          decoding='async'
+        )
