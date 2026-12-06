@@ -1,0 +1,172 @@
+main.page-main
+  section.hero
+    picture.hero__media
+      source(
+        type='image/avif',
+        srcset='images/hero-480.avif 480w, images/hero-960.avif 960w, images/hero-1440.avif 1440w',
+        sizes='100vw'
+      )
+      source(
+        type='image/webp',
+        srcset='images/hero-480.webp 480w, images/hero-960.webp 960w, images/hero-1440.webp 1440w',
+        sizes='100vw'
+      )
+      img.hero__img(
+        src='images/hero.png',
+        alt='Bang & Olufsen speaker',
+        width='1440',
+        height='800',
+        fetchpriority='high'
+      )
+    .l-grid.hero__content
+      h1.hero__title
+        | Your senses.
+        br
+        | Set free.
+
+  section#recommended.recommended
+    .l-grid
+      h2.section-title.recommended__title Recommended
+      .recommended__list
+        each item in products
+          article.product-card.recommended__item
+            .product-card__media
+              picture
+                source(
+                  type='image/avif',
+                  srcset=`images/${item.img}-360.avif 360w, images/${item.img}-720.avif 720w`,
+                  sizes='(min-width: 1260px) 324px, (min-width: 744px) 276px, 280px'
+                )
+                source(
+                  type='image/webp',
+                  srcset=`images/${item.img}-360.webp 360w, images/${item.img}-720.webp 720w`,
+                  sizes='(min-width: 1260px) 324px, (min-width: 744px) 276px, 280px'
+                )
+                img.product-card__img(
+                  src=`images/${item.img}.png`,
+                  alt=item.alt,
+                  width='324',
+                  height='280',
+                  loading='lazy'
+                )
+            h3.product-card__title= item.title
+            p.product-card__desc= item.desc
+            p.product-card__price= item.price
+
+  section#categories.categories
+    .l-grid
+      h2.section-title.categories__title
+        | Browse by
+        br
+        | category
+
+      each row in categoryRows
+        .categories__row
+          each card in row.items
+            article.categories__item(
+              class=card.wide ? 'categories__item--wide' : 'categories__item--narrow'
+            )
+              .categories__media
+                picture
+                  source(
+                    type='image/avif',
+                    srcset=`images/${card.img}-360.avif 360w, images/${card.img}-720.avif 720w, images/${card.img}-1000.avif 1000w`,
+                    sizes=card.wide ? '(min-width: 1260px) 672px, (min-width: 744px) 368px, 130px' : '(min-width: 1260px) 324px, (min-width: 744px) 152px, 130px'
+                  )
+                  source(
+                    type='image/webp',
+                    srcset=`images/${card.img}-360.webp 360w, images/${card.img}-720.webp 720w, images/${card.img}-1000.webp 1000w`,
+                    sizes=card.wide ? '(min-width: 1260px) 672px, (min-width: 744px) 368px, 130px' : '(min-width: 1260px) 324px, (min-width: 744px) 152px, 130px'
+                  )
+                  img.categories__img(
+                    src=`images/${card.img}.png`,
+                    alt=card.alt,
+                    width='672',
+                    height='324',
+                    loading='lazy'
+                  )
+          h3.categories__caption= row.title
+
+      .categories__actions
+        a.button(href='#contacts') View all
+
+  section#about-us.about
+    .l-grid
+      h2.section-title.about__title
+        | Timeless, for 50
+        br
+        | years and counting
+
+      .about__body
+        p.about__text
+          | Bang &amp; Olufsen is known for combining acoustic precision with sculptural design crafted to endure across decades.
+        p.about__text
+          | Each product is engineered to bring effortless sound into everyday spaces without sacrificing warmth or simplicity.
+
+  section.banner
+    picture.banner__media
+      source(
+        type='image/avif',
+        srcset='images/banner-480.avif 480w, images/banner-960.avif 960w, images/banner-1440.avif 1440w',
+        sizes='100vw'
+      )
+      source(
+        type='image/webp',
+        srcset='images/banner-480.webp 480w, images/banner-960.webp 960w, images/banner-1440.webp 1440w',
+        sizes='100vw'
+      )
+      img.banner__img(
+        src='images/banner.png',
+        alt='Bang & Olufsen turntable',
+        width='1440',
+        height='460',
+        loading='lazy'
+      )
+
+  section#contacts.contacts
+    .l-grid
+      h2.section-title.contacts__title Contact us
+
+      form.contacts__form(action='#', method='post')
+        label.field
+          span.field__label.is-hidden Name
+          input.field__control(
+            type='text',
+            name='name',
+            autocomplete='name',
+            required,
+            placeholder='Name'
+          )
+
+        label.field
+          span.field__label.is-hidden Email
+          input.field__control(
+            type='email',
+            name='email',
+            autocomplete='email',
+            required,
+            placeholder='Email'
+          )
+
+        label.field
+          span.field__label.is-hidden Message
+          textarea.field__control.field__control--textarea(
+            name='message',
+            required,
+            placeholder='Message'
+          )
+
+        button.button.contacts__submit(type='submit') Send
+
+      address.contacts__info
+        .contacts__group
+          span.contacts__label Phone
+          a.contacts__link(href=site.phoneHref)= site.phoneDisplay
+
+        .contacts__group
+          span.contacts__label Email
+          a.contacts__link(href=`mailto:${site.email}`)= site.email
+
+        .contacts__group
+          span.contacts__label Address
+          p.contacts__address= site.address

@@ -2,14 +2,23 @@
   "extends": ["stylelint-config-standard-scss"],
   "rules": {
     "selector-class-pattern": [
-      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      "^(?:(?:l|is|has)-)?[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$",
       {
         "resolveNestedSelectors": true,
-        "message": "Клас має відповідати БЕМ: block__element--modifier"
+        "message": "Клас має відповідати BEM (block__element--modifier); префікси: l- (layout), is-/has- (стани)"
       }
     ],
     "max-nesting-depth": 3,
     "selector-max-id": 0,
+    "selector-max-type": 0,
     "declaration-no-important": true
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/base/**/*.scss", "src/styles/state/**/*.scss"],
+      "rules": {
+        "selector-max-type": null
+      }
+    }
+  ]
 }

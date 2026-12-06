@@ -1,0 +1,35 @@
+$breakpoints: (
+  sm: 744px,
+  lg: 1260px,
+);
+$container-max: 1260px;
+$grid: (
+  base: (
+    cols: 2,
+    gap: 20px,
+    margin: 20px,
+  ),
+  sm: (
+    cols: 6,
+    gap: 64px,
+    margin: 72px,
+  ),
+  lg: (
+    cols: 12,
+    gap: 24px,
+    margin: 120px,
+  ),
+);
+
+:root {
+  --font-main: 'Manrope', system-ui, -apple-system, sans-serif;
+  --color-text: #1b2129;
+  --color-bg: #fff;
+  --color-surface: #f9f9f9;
+  --color-surface-alt: #fcfaef;
+  --color-accent: #f98921;
+  --color-accent-hover: #1b2129;
+  --color-accent-active: #010810;
+  --color-border: #dbdbdb;
+  --color-placeholder: #7e7e83;
+}

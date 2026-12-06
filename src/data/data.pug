@@ -1,5 +1,63 @@
-- const navLinks = [{href: '#favourite', text: 'Мої улюблені солодощі'}, {href: '#tip', text: 'Порада від Yummy'}]
+-
+  const site = {
+    title: 'Bang & Olufsen — Your senses. Set free.',
+    phoneDisplay: '+1 234 5555-55-55',
+    phoneHref: 'tel:+12345555555',
+    email: 'hello@bang-olufsen.com',
+    address: '400 first ave. n.\nsuite 700\nMinneapolis, MN 55401'
+  };
 
-- const cards = [{image: 'card1.png', title: 'Червоний мак', description: 'Пралене з додаванням карамельної крихти, пасти ядер горіхів фундука та мигдалюпокрите шоколадною глазурʼю'}, {image: 'card2.png', title: 'Сливки-ленивки', description: 'Світлі вафельні листи, поєднані молочно-вершковою начинкою та покриті глазур’ю.'}, {image: 'card3.png', title: 'Ліщина', description: 'Праліне з додаванням подрібненої та тертої ліщини та мигдалю, покрите шоколадною глазур’ю.'}]
+  const navItems = [
+    { label: 'Recommended', href: '#recommended' },
+    { label: 'Categories', href: '#categories' },
+    { label: 'About Us', href: '#about-us' },
+    { label: 'Contact Us', href: '#contacts' }
+  ];
 
-- const sweets = ['Чорний шоколад', 'Зефір', 'Пастила', 'Мармелад', 'Мед', 'Халва', 'Цукати'];
+  const products = [
+    {
+      img: 'product-1',
+      alt: 'Beosound A5 wireless speaker',
+      title: 'BEOSOUND A5',
+      desc: 'Large, portable wireless speaker with classic materials and natural acoustic performance.',
+      price: '$ 1 250'
+    },
+    {
+      img: 'product-2',
+      alt: 'Beoplay HX wireless headphones',
+      title: 'BEOPLAY HX',
+      desc: 'Wireless noise-cancelling headphones for comfort, clarity, and everyday listening.',
+      price: '$ 499'
+    },
+    {
+      img: 'product-3',
+      alt: 'Beosound Theatre soundbar',
+      title: 'BEOSOUND THEATRE',
+      desc: 'All-in-one soundbar that transforms your living room into a cinema experience.',
+      price: '$ 10 990'
+    }
+  ];
+
+  const categoryRows = [
+    {
+      title: 'Portable speakers',
+      items: [
+        { img: 'category-1', alt: 'Portable speaker wide view', wide: true },
+        { img: 'category-2', alt: 'Portable speaker compact view', wide: false }
+      ]
+    },
+    {
+      title: 'Earphones',
+      items: [
+        { img: 'category-3', alt: 'Wireless earphones wide view', wide: true },
+        { img: 'category-4', alt: 'Wireless earphones case view', wide: false }
+      ]
+    },
+    {
+      title: 'Smart Home',
+      items: [
+        { img: 'category-5', alt: 'Smart home audio control wide view', wide: true },
+        { img: 'category-6', alt: 'Smart home speaker in interior', wide: false }
+      ]
+    }
+  ];

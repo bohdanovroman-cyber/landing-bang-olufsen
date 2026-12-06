@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  width: calc(100% - 40px);
+  max-width: $container-max;
+  margin-inline: auto;
+
+  @include mq(sm) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 64px;
+    width: calc(100% - 144px);
+  }
+
+  @include mq(lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    width: calc(100% - 240px);
+  }
+}

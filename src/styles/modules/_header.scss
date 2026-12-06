@@ -1,16 +1,161 @@
-@use '../utils/mixins' as *;
+@use '../abstracts' as *;
 
 .header {
-  // declare mixins before styles
+  position: relative;
+  z-index: 20;
 
-  @include flex-center;
+  &__inner {
+    align-items: center;
+    padding-block: 24px;
 
-  background: var(--color-primary);
-  color: white;
-  padding: 1rem;
-  text-align: center;
-
-  h1 {
-    font-size: 2rem;
+    @include mq(sm) {
+      padding-block: 36px;
+    }
   }
+
+  &__actions {
+    grid-column: -2 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+
+    @include mq(sm) {
+      gap: 40px;
+    }
+  }
+}
+
+.logo {
+  grid-column: 1 / span 1;
+  display: inline-flex;
+  align-items: center;
+
+  &__img {
+    height: 16px;
+    width: auto;
+
+    @include mq(sm) {
+      height: 24px;
+    }
+  }
+}
+
+.phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  &__number {
+    display: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+
+  &:hover &__number {
+    @include mq(lg) {
+      display: inline-block;
+    }
+  }
+}
+
+.burger {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+
+  &__toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__icon--hover {
+    display: none;
+  }
+
+  &:hover &__icon--default {
+    display: none;
+  }
+
+  &:hover &__icon--hover {
+    display: block;
+  }
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-surface);
+  transform: translateX(100%);
+  transition: transform 0.25s ease;
+  overflow-y: auto;
+  z-index: 50;
+
+  &__inner {
+    padding-block: 24px 40px;
+
+    @include mq(sm) {
+      padding-block: 36px 48px;
+    }
+  }
+
+  &__top {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
+  &__close {
+    cursor: pointer;
+    display: inline-flex;
+  }
+
+  &__list {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  &__link {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__contacts {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__phone {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  &__cta {
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-text);
+  }
+}
+
+.burger__toggle:checked ~ .menu {
+  transform: translateX(0);
 }
